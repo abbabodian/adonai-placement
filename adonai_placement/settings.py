@@ -1,35 +1,35 @@
 """
 Réglages du projet Adonaï Placement.
-Version simple et commentée, pensée pour le développement.
+Fonctionne en local ET en ligne (production).
 """
+import os
 from pathlib import Path
 
-# Dossier racine du projet (là où se trouve manage.py)
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Clé secrète : à remplacer par une vraie clé en production
-SECRET_KEY = "dev-cle-secrete-a-changer-en-production"
+SECRET_KEY = os.environ.get("SECRET_KEY", "dev-cle-secrete-a-changer-en-production")
 
-# Mode debug : True en développement, False en production
-DEBUG = True
+DEBUG = os.environ.get("DEBUG", "True") == "True"
 
-# Hôtes autorisés (en production : mettre ton nom de domaine)
-ALLOWED_HOSTS = ["*"]
+ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "*").split(",")
 
-# --- Applications installées ---
+CSRF_TRUSTED_ORIGINS = [
+    o for o in os.environ.get("CSRF_TRUSTED_ORIGINS", "").split(",") if o
+]
+
 INSTALLED_APPS = [
-    "django.contrib.admin",        # interface d'administration
-    "django.contrib.auth",         # authentification
+    "django.contrib.admin",
+    "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
-    "django.contrib.staticfiles",  # gestion des fichiers CSS/images
-    "core",                        # notre application principale
+    "django.contrib.staticfiles",
+    "core",
 ]
 
-# --- Middlewares (traitements appliqués à chaque requête) ---
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -40,18 +40,17 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = "adonai_placement.urls"
 
-# --- Templates (fichiers HTML) ---
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],  # on utilise les templates à l'intérieur des apps
+        "DIRS": [],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
-                "core.context_processors.infos_agence",  # coordonnées de l'agence
+                "core.context_processors.infos_agence",
             ],
         },
     },
@@ -59,21 +58,19 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "adonai_placement.wsgi.application"
 
-# --- Base de données : SQLite (simple, aucun serveur à installer) ---
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
         "NAME": BASE_DIR / "db.sqlite3",
     }
 }
-# En ligne : si une base PostgreSQL est fournie (DATABASE_URL), on l'utilise.
+
 import dj_database_url
 
 DATABASE_URL = os.environ.get("DATABASE_URL")
 if DATABASE_URL:
     DATABASES["default"] = dj_database_url.parse(DATABASE_URL, conn_max_age=600)
 
-# --- Validation des mots de passe ---
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
@@ -81,15 +78,18 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
 
-# --- Langue et fuseau horaire ---
 LANGUAGE_CODE = "fr-fr"
 TIME_ZONE = "Africa/Dakar"
 USE_I18N = True
 USE_TZ = True
 
-# --- Fichiers statiques (CSS, images, JS) ---
 STATIC_URL = "static/"
-STATICFILES_DIRS = [BASE_DIR / "static"]  # notre dossier static à la racine
+STATICFILES_DIRS = [BASE_DIR / "static"]
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
-# Clé primaire par défaut
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"},
+}
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
