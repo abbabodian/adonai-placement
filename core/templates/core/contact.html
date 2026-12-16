@@ -1,0 +1,41 @@
+{% extends "core/base.html" %}
+
+{% block titre %}Contact — Adonaï Placement{% endblock %}
+
+{% block contenu %}
+
+<section class="banniere-page">
+  <div class="conteneur">
+    <h1>Contactez-nous</h1>
+    <p>Nous sommes à votre écoute de {{ agence.horaires }}.</p>
+  </div>
+</section>
+
+<section class="section conteneur">
+  <div class="grille-contact">
+
+    <!-- Coordonnées -->
+    <div class="bloc-contact">
+      <h2>Nos coordonnées</h2>
+      <ul class="liste-contact">
+        <!-- Le numéro ouvre directement WhatsApp -->
+        <li><span><i class="fa-solid fa-phone"></i></span> <a href="{{ whatsapp }}" target="_blank" rel="noopener">{{ agence.telephone }}</a></li>
+        <li><span><i class="fa-brands fa-whatsapp"></i></span> <a href="{{ whatsapp }}" target="_blank" rel="noopener">Écrire sur WhatsApp</a></li>
+        <li><span><i class="fa-solid fa-envelope"></i></span> <a href="mailto:{{ agence.email }}">{{ agence.email }}</a></li>
+        <li><span><i class="fa-solid fa-location-dot"></i></span> {{ agence.adresse }}</li>
+        <li><span><i class="fa-regular fa-clock"></i></span> Ouvert de {{ agence.horaires }}</li>
+        <li><span><i class="fa-solid fa-receipt"></i></span> NINEA : {{ agence.ninea }}</li>
+      </ul>
+    </div>
+
+    <!-- Deux grands boutons -->
+    <div class="bloc-contact bloc-choix">
+      <h2>Que souhaitez-vous faire ?</h2>
+      <a href="{% url 'employeur' %}" class="bouton bouton-plein">Je cherche du personnel</a>
+      <a href="{% url 'candidature' %}" class="bouton bouton-contour-fonce">Je cherche un travail</a>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

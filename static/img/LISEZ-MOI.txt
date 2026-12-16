@@ -1,0 +1,26 @@
+=== OÙ METTRE TES IMAGES ===
+
+Dépose tes photos dans ce dossier (static/img/) en respectant
+EXACTEMENT ces noms de fichiers. Le site les affichera tout seul.
+
+LOGO (optionnel) :
+  logo.png              -> ton logo Adonaï Placement
+  (puis écris "logo.png" dans core/context_processors.py, clé "logo")
+
+PHOTOS DES SERVICES (format conseillé : 800 x 600 px, .jpg) :
+  service-chauffeur.jpg
+  service-comptable.jpg
+  service-menage.jpg
+  service-cuisiniere.jpg
+  service-nounou.jpg
+  service-gardiennage.jpg
+  service-garde-malade.jpg
+
+GRANDES PHOTOS (bannière et bas de page) :
+  -> se règlent dans core/context_processors.py
+     (clés "image_hero" et "image_cta")
+     Tu peux y mettre un lien internet OU un fichier de ce dossier,
+     par exemple : {% static 'img/hero.jpg' %}
+
+Astuce : si une photo manque, le site affiche un joli dégradé à la place.
+Donc rien n'est jamais "cassé".

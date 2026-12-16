@@ -1,0 +1,100 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block titre %}Accueil — Adonaï Placement{% endblock %}
+
+{% block contenu %}
+
+<!-- ===== Bannière principale avec photo ===== -->
+<section class="hero" style="background-image:
+    linear-gradient(135deg, rgba(12,23,51,0.90) 0%, rgba(22,38,79,0.82) 100%),
+    url('{{ agence.image_hero }}');">
+  <div class="conteneur hero-contenu">
+    <span class="hero-badge"><i class="fa-solid fa-handshake"></i> Agence de placement de confiance</span>
+    <h1>Trouvez le bon employé.<br>Trouvez le bon travail.</h1>
+    <p class="hero-sous-titre">{{ agence.slogan }}</p>
+    <div class="hero-boutons">
+      <a href="{% url 'employeur' %}" class="bouton bouton-blanc">Je cherche du personnel</a>
+      <a href="{% url 'candidature' %}" class="bouton bouton-contour">Je cherche un travail</a>
+    </div>
+    <!-- Numéro cliquable : ouvre WhatsApp -->
+    <a href="{{ whatsapp }}" target="_blank" rel="noopener" class="hero-tel">
+      <i class="fa-brands fa-whatsapp"></i> Appelez-nous : {{ agence.telephone }}
+    </a>
+  </div>
+</section>
+
+<!-- ===== Bandeau de confiance ===== -->
+<section class="bandeau-confiance">
+  <div class="conteneur bandeau-grille">
+    <div class="confiance-item"><i class="fa-solid fa-circle-check"></i> Personnel vérifié</div>
+    <div class="confiance-item"><i class="fa-solid fa-bolt"></i> Réponse rapide</div>
+    <div class="confiance-item"><i class="fa-solid fa-handshake"></i> Mise en relation facile</div>
+    <div class="confiance-item"><i class="fa-regular fa-clock"></i> Ouvert {{ agence.horaires }}</div>
+  </div>
+</section>
+
+<!-- ===== Nos services ===== -->
+<section class="section conteneur">
+  <h2 class="section-titre">Nos services</h2>
+  <p class="section-intro">
+    Nous plaçons du personnel qualifié et de confiance, dans tous les domaines.
+  </p>
+
+  <div class="grille-services">
+    {% for service in services %}
+      <div class="carte-service">
+        <div class="carte-photo" style="background-image:
+            linear-gradient(to top, rgba(12,23,51,0.45), rgba(12,23,51,0.05)),
+            url('{% static 'img/'|add:service.image %}');">
+          <span class="carte-icone-badge"><i class="{{ service.icone }}"></i></span>
+        </div>
+        <div class="carte-corps">
+          <h3>{{ service.nom }}</h3>
+          <p>{{ service.description }}</p>
+        </div>
+      </div>
+    {% empty %}
+      <p>Les services seront bientôt affichés.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ===== Comment ça marche ===== -->
+<section class="section section-grise">
+  <div class="conteneur">
+    <h2 class="section-titre">Comment ça marche ?</h2>
+    <div class="grille-etapes">
+      <div class="etape">
+        <div class="etape-numero">1</div>
+        <h3>Vous nous contactez</h3>
+        <p>Par téléphone, WhatsApp ou via le formulaire du site.</p>
+      </div>
+      <div class="etape">
+        <div class="etape-numero">2</div>
+        <h3>Nous cherchons</h3>
+        <p>Nous sélectionnons le profil adapté à votre besoin.</p>
+      </div>
+      <div class="etape">
+        <div class="etape-numero">3</div>
+        <h3>Vous recrutez</h3>
+        <p>Nous vous mettons en relation avec la bonne personne.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Appel à l'action avec photo ===== -->
+<section class="cta" style="background-image:
+    linear-gradient(135deg, rgba(12,23,51,0.93) 0%, rgba(22,38,79,0.88) 100%),
+    url('{{ agence.image_cta }}');">
+  <div class="conteneur">
+    <h2>Besoin d'un employé dès aujourd'hui ?</h2>
+    <p>Écrivez-nous sur WhatsApp, nous répondons vite.</p>
+    <a href="{{ whatsapp }}" target="_blank" rel="noopener" class="bouton bouton-blanc">
+      <i class="fa-brands fa-whatsapp"></i> Contacter sur WhatsApp
+    </a>
+  </div>
+</section>
+
+{% endblock %}

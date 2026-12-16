@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block titre %}{{ agence.nom }}{% endblock %}</title>
+  <!-- Police élégante (si internet absent, le site utilise une police système) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Icônes professionnelles Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+  <!-- ===== En-tête / navigation ===== -->
+  <header class="entete">
+    <div class="conteneur entete-contenu">
+      <a href="{% url 'accueil' %}" class="logo">
+        {% if agence.logo %}
+          <img src="{% static 'img/'|add:agence.logo %}" alt="Adonaï Placement" class="logo-img">
+        {% else %}
+          <span class="logo-icone"><i class="fa-solid fa-handshake"></i></span>
+          <span class="logo-texte">Adonaï <strong>Placement</strong></span>
+        {% endif %}
+      </a>
+
+      <!-- Case à cocher invisible pour le menu mobile (sans JS) -->
+      <input type="checkbox" id="menu-toggle" class="menu-toggle">
+      <label for="menu-toggle" class="menu-burger">☰</label>
+
+      <nav class="navigation">
+        <a href="{% url 'accueil' %}">Accueil</a>
+        <a href="{% url 'services' %}">Services</a>
+        <a href="{% url 'candidature' %}">Chercher un travail</a>
+        <a href="{% url 'employeur' %}">Recruter</a>
+        <a href="{% url 'contact' %}">Contact</a>
+        <a href="{% url 'tableau_bord' %}" class="lien-admin">📊 Tableau de bord</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Messages de confirmation ===== -->
+  {% if messages %}
+    <div class="conteneur">
+      {% for message in messages %}
+        <div class="alerte alerte-{{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- ===== Contenu de chaque page ===== -->
+  <main>
+    {% block contenu %}{% endblock %}
+  </main>
+
+  <!-- ===== Pied de page ===== -->
+  <footer class="pied">
+    <div class="conteneur pied-grille">
+      <div>
+        <h3>Adonaï Placement</h3>
+        <p>{{ agence.slogan }}</p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <!-- Le numéro ouvre directement WhatsApp -->
+        <p>📞 <a href="{{ whatsapp }}" target="_blank" rel="noopener" class="lien-tel">{{ agence.telephone }}</a></p>
+        <p>✉️ <a href="mailto:{{ agence.email }}" class="lien-tel">{{ agence.email }}</a></p>
+        <p>📍 {{ agence.adresse }}</p>
+      </div>
+      <div>
+        <h3>Informations</h3>
+        <p>🕘 Ouvert de {{ agence.horaires }}</p>
+        <p>🧾 NINEA : {{ agence.ninea }}</p>
+      </div>
+    </div>
+    <div class="pied-bas">
+      <p>© {% now "Y" %} Adonaï Placement — Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <!-- Bouton WhatsApp flottant -->
+  <a href="{{ whatsapp }}" class="whatsapp-flottant"
+     target="_blank" rel="noopener" title="Nous écrire sur WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+
+</body>
+</html>

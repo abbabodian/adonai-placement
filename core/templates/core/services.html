@@ -1,0 +1,36 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block titre %}Services — Adonaï Placement{% endblock %}
+
+{% block contenu %}
+
+<section class="banniere-page">
+  <div class="conteneur">
+    <h1>Nos services</h1>
+    <p>Du personnel qualifié et de confiance, pour tous vos besoins.</p>
+  </div>
+</section>
+
+<section class="section conteneur">
+  <div class="grille-services">
+    {% for service in services %}
+      <div class="carte-service">
+        <div class="carte-photo" style="background-image:
+            linear-gradient(to top, rgba(12,23,51,0.45), rgba(12,23,51,0.05)),
+            url('{% static 'img/'|add:service.image %}');">
+          <span class="carte-icone-badge"><i class="{{ service.icone }}"></i></span>
+        </div>
+        <div class="carte-corps">
+          <h3>{{ service.nom }}</h3>
+          <p>{{ service.description }}</p>
+          <a href="{% url 'employeur' %}" class="lien-carte">Demander ce service →</a>
+        </div>
+      </div>
+    {% empty %}
+      <p>Les services seront bientôt affichés.</p>
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}
